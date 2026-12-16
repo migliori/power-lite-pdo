@@ -103,6 +103,11 @@ class PaginationTest extends TestCase
         $this->assertPageLinks(['rewriteLinks' => false], '/products?a=1&p=3', '/products?a=1', '/products?a=1&amp;p=2');
     }
 
+    public function testPagineWithoutRewriteLinksWhenUrlStartsWithQuerystring(): void
+    {
+        $this->assertPageLinks(['rewriteLinks' => false], '?a=1&p=3', '?a=1', '?a=1&amp;p=2');
+    }
+
     /**
      * @dataProvider rewriteLinksProvider
      */

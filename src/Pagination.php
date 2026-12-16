@@ -194,7 +194,7 @@ class Pagination
         $url = htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
 
         if (!$this->paginationOptions->rewriteLinks) {
-            $t = strpos($url, "?") ? '&amp;' : '?';
+            $t = strpos($url, '?') !== false ? '&amp;' : '?';
         } elseif (($queryPos = strpos($url, '?')) !== false) {
             // Keep the querystring at the end of the rewritten links: /actor/p2?foo=bar
             $ext .= substr($url, $queryPos);
