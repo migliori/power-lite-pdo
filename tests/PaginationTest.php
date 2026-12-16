@@ -130,6 +130,89 @@ class PaginationTest extends TestCase
     }
 
     /**
+     * @dataProvider outOfRangePageProvider
+     */
+    public function testSelectBoundsPageFromQuerystring(string $requested, int $expected): void
+    {
+        $_GET['p'] = $requested;
+        $this->pagination->setRecordsPerPage(5);
+        $this->pagination->select('customers', ['id']);
+
+        $expected = $expected === -1 ? $this->pagination->getNumberOfPages() : $expected;
+        $this->assertSame($expected, $this->pagination->getCurrentPage());
+        $this->assertFirstRecordOfPage($expected);
+    }
+
+    /**
+     * @dataProvider outOfRangePageProvider
+     */
+    public function testSelectBoundsPageDefinedByUser(string $requested, int $expected): void
+    {
+        $this->pagination->setRecordsPerPage(5);
+        $this->pagination->setCurrentPage((int) $requested);
+        $this->pagination->select('customers', ['id']);
+
+        $expected = $expected === -1 ? $this->pagination->getNumberOfPages() : $expected;
+        $this->assertSame($expected, $this->pagination->getCurrentPage());
+        $this->assertFirstRecordOfPage($expected);
+    }
+
+    private function assertFirstRecordOfPage(int $page): void
+    {
+        $first = $this->pagination->fetch()->id;
+
+        $db = $this->pagination->getDb();
+        $db->select('customers', ['id']);
+        $ids = array_column($db->fetchAll(PDO::FETCH_ASSOC), 'id');
+        $this->assertEquals($ids[($page - 1) * 5], $first);
+    }
+
+    /**
+     * Requested page and expected page, -1 standing for the last one.
+     */
+    public static function outOfRangePageProvider(): array
+    {
+        return [
+            'negative' => ['-5', 1],
+            'zero' => ['0', 1],
+            'not a number' => ['abc', 1],
+            'beyond the last page' => ['9999', -1],
+        ];
+    }
+
+    /**
+     * @dataProvider emptyResultPageProvider
+     */
+    public function testSelectWithoutRecords(?int $page): void
+    {
+        if ($page !== null) {
+            $this->pagination->setCurrentPage($page);
+        }
+        $this->pagination->select('customers', ['id'], ['id <' => 0]);
+
+        $this->assertSame(0, $this->pagination->getTotalRecordsCount());
+        $this->assertSame(0, $this->pagination->getNumberOfPages());
+        $this->assertSame(0, $this->pagination->getCurrentNumberOfRecords());
+        $this->assertSame(1, $this->pagination->getCurrentPage());
+        $this->assertFalse($this->pagination->fetch());
+        $this->assertSame('', $this->pagination->pagine('/products'));
+    }
+
+    public static function emptyResultPageProvider(): array
+    {
+        return [
+            'no page requested' => [null],
+            'first page' => [1],
+            'beyond the last page' => [9999],
+        ];
+    }
+
+    protected function tearDown(): void
+    {
+        unset($_GET['p']);
+    }
+
+    /**
      * Paginates the sample customers on page 3 and checks every generated link.
      */
     private function assertPageLinks(array $options, string $url, string $page1, string $page2): void

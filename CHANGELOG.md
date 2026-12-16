@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fix `Pagination::pagine()` with `rewriteLinks` enabled and a URL containing a querystring: the page number was appended after the querystring (`/admin/actor?zz=1/p2`), so it became part of the last parameter value and crawlers following these links generated endless URLs. The querystring now stays at the end of the rewritten links (`/admin/actor/p2?zz=1`), after the `rewriteExtension` if any
 - Security: fix an XSS vulnerability in `Pagination::pagine()`: the URL was inserted into the `href` attributes without escaping, so a URL containing a quote (e.g. from `$_SERVER['REQUEST_URI']`) could inject HTML. The URL is now HTML-escaped, querystring included; already escaped URLs are not double-encoded. With `rewriteLinks` enabled, `&` is now output as `&amp;` in the links
+- Fix `Pagination` with an out of range page number: a negative, zero or non-numeric page in the querystring, or an out of range value given to `setCurrentPage()`, made `select()` throw a `PaginationException`. The page is now kept between 1 and the number of pages, and `getCurrentPage()` returns the bounded value
+- Fix `Pagination::select()` when no record matches: it threw a `PaginationException` instead of returning an empty result. **Behavior change:** `getTotalRecordsCount()`, `getNumberOfPages()` and `getCurrentNumberOfRecords()` now return 0, and `pagine()` returns an empty string
 
 ## v1.4.0
 

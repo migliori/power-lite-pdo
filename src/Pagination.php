@@ -127,6 +127,13 @@ class Pagination
         try {
             // Get the records for the current page
             if ($this->db->select($from, $fields, $where, $parameters, $debug)) {
+                // numRows() returns false when there is no record at all
+                if ($this->totalRecordsCount === 0) {
+                    $this->currentNumberOfRecords = 0;
+
+                    return $this;
+                }
+
                 // Get the current number of records
                 if ($rec = $this->db->numRows()) {
                     $this->currentNumberOfRecords = $rec;
@@ -305,29 +312,32 @@ class Pagination
     }
 
     /**
-     * Retrieves the current page number.
+     * Retrieves the current page number, from setCurrentPage() or from the querystring.
+     * It is at least 1 and, once select() has counted the records, at most the number of pages.
      *
      * @return int The current page number.
      */
     public function getCurrentPage(): int
     {
         // If the current page number has been set by the user
-        if ($this->currentPageDefinedByUser !== null) {
-            return $this->currentPageDefinedByUser;
-        }
+        $curPage = $this->currentPageDefinedByUser;
 
         // Otherwise, get the current page number from the querystring
-        $curPage = 1;
+        if ($curPage === null) {
+            $curPage = 1;
 
-        if (isset($_GET[$this->paginationOptions->querystring])) {
-            $curPage = (int) $_GET[$this->paginationOptions->querystring];
+            if (isset($_GET[$this->paginationOptions->querystring])) {
+                $curPage = (int) $_GET[$this->paginationOptions->querystring];
+            }
         }
 
-        if ($curPage > $this->numberOfPages) {
-            return $this->numberOfPages;
+        // The number of pages is unknown before select()
+        if (isset($this->numberOfPages)) {
+            $curPage = min($curPage, $this->numberOfPages);
         }
 
-        return $curPage;
+        // Applied last: the number of pages is 0 when there is no record
+        return max(1, $curPage);
     }
 
     /**
