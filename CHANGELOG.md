@@ -5,6 +5,10 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Fix `Pagination::pagine()` with `rewriteLinks` enabled and a URL containing a querystring: the page number was appended after the querystring (`/admin/actor?zz=1/p2`), so it became part of the last parameter value and crawlers following these links generated endless URLs. The querystring now stays at the end of the rewritten links (`/admin/actor/p2?zz=1`), after the `rewriteExtension` if any
+
 ## v1.4.0
 
 - Add case-insensitive search: the `ILIKE` and `NOT ILIKE` operators are now supported in WHERE conditions and translated per driver. PostgreSQL uses its native `ILIKE` operator; Firebird and Oracle get `UPPER(field) LIKE UPPER(value)` (the search value is uppercased automatically for string values); MySQL and other drivers fall back to `LIKE` (case-insensitive with the default `_ci` collations). Usage: `$where['first_name ILIKE'] = '%pen%';` — works everywhere PHP CRUD Generator supports a database driver, no schema or query rewrite needed

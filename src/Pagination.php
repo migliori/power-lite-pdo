@@ -183,6 +183,10 @@ class Pagination
         $url = $this->removePreviousQuerystring($url);
         if (!$this->paginationOptions->rewriteLinks) {
             $t = strpos($url, "?") ? '&amp;' : '?';
+        } elseif (($queryPos = strpos($url, '?')) !== false) {
+            // Keep the querystring at the end of the rewritten links: /actor/p2?foo=bar
+            $ext .= substr($url, $queryPos);
+            $url = substr($url, 0, $queryPos);
         }
 
         // If there are records
