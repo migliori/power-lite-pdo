@@ -79,7 +79,7 @@ class Pagination
         $this->db = $db;
         $this->paginationOptions = $paginationOptions;
         $this->view = $view;
-        $this->recordsPerPage = $recordsPerPage;
+        $this->setRecordsPerPage($recordsPerPage);
     }
 
     /**
@@ -394,10 +394,11 @@ class Pagination
      * Sets the number of records to display per page.
      *
      * @param int $recordsPerPage The number of records to display per page.
+     *                            A value lower than 1 is raised to 1.
      */
     public function setRecordsPerPage(int $recordsPerPage): self
     {
-        $this->recordsPerPage = $recordsPerPage;
+        $this->recordsPerPage = max(1, $recordsPerPage);
         return $this;
     }
 

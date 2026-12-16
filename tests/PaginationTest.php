@@ -269,6 +269,56 @@ class PaginationTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider invalidRecordsPerPageProvider
+     */
+    public function testSetRecordsPerPageBelowOne(int $recordsPerPage): void
+    {
+        $this->pagination->setRecordsPerPage($recordsPerPage);
+
+        $this->assertOneRecordPerPage($this->pagination);
+    }
+
+    /**
+     * @dataProvider invalidRecordsPerPageProvider
+     */
+    public function testConstructorRecordsPerPageBelowOne(int $recordsPerPage): void
+    {
+        $containerBuilder = new ContainerBuilder();
+        $containerBuilder->addDefinitions(__DIR__ . '/../src/config.php');
+        $container = $containerBuilder->build();
+
+        $pagination = new Pagination(
+            $container->get(Db::class),
+            $container->get(PaginationOptions::class),
+            $container->get(View::class),
+            $recordsPerPage
+        );
+
+        $this->assertOneRecordPerPage($pagination);
+    }
+
+    public static function invalidRecordsPerPageProvider(): array
+    {
+        return [
+            'zero' => [0],
+            'negative' => [-5],
+        ];
+    }
+
+    private function assertOneRecordPerPage(Pagination $pagination): void
+    {
+        $pagination->setCurrentPage(2);
+        $pagination->select('customers', ['id']);
+
+        $this->assertGreaterThan(1, $pagination->getNumberOfPages());
+        $this->assertSame($pagination->getTotalRecordsCount(), $pagination->getNumberOfPages());
+        $this->assertSame(2, $pagination->getCurrentPage());
+        $this->assertSame(1, $pagination->getCurrentNumberOfRecords());
+        $this->assertCount(1, $pagination->fetchAll());
+        $this->assertSame(1, $pagination->getRecordsPerPage());
+    }
+
     protected function tearDown(): void
     {
         unset($_GET['p']);
