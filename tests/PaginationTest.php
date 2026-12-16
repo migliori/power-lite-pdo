@@ -104,6 +104,39 @@ class PaginationTest extends TestCase
     }
 
     /**
+     * @dataProvider urlWithLookalikePartsProvider
+     */
+    public function testPagineRewriteLinksOnlyRemovesTheEndOfThePath(
+        string $transition,
+        string $extension,
+        string $url,
+        string $page1,
+        string $page2
+    ): void {
+        $options = ['rewriteLinks' => true, 'rewriteTransition' => $transition, 'rewriteExtension' => $extension];
+        $this->assertPageLinks($options, $url, $page1, $page2);
+    }
+
+    public static function urlWithLookalikePartsProvider(): array
+    {
+        return [
+            'unescaped dot of the extension' => ['-', '.html', '/guide-html', '/guide-html.html', '/guide-html-p2.html'],
+            'extension inside the path' => ['-', '.html', '/a.html-b/list.html', '/a.html-b/list.html', '/a.html-b/list-p2.html'],
+            'extension inside the querystring' => ['-', '.html', '/list.html?file=a.html&x=1', '/list.html?file=a.html&amp;x=1', '/list-p2.html?file=a.html&amp;x=1'],
+            'page number inside the path' => ['/', '', '/shop/p3/list', '/shop/p3/list', '/shop/p3/list/p2'],
+            'page number at the start of a segment' => ['/', '', '/shop/p3-shoes', '/shop/p3-shoes', '/shop/p3-shoes/p2'],
+            'page number inside the querystring' => ['/', '', '/list?from=/p3&x=1', '/list?from=/p3&amp;x=1', '/list/p2?from=/p3&amp;x=1'],
+            'former broken URL with extension' => ['-', '.html', '/list?zz=1-p3.html', '/list.html?zz=1', '/list-p2.html?zz=1'],
+            'regex character as transition' => ['+', '', '/list+p3', '/list', '/list+p2'],
+        ];
+    }
+
+    public function testPagineWithoutRewriteLinksEscapesQuerystringName(): void
+    {
+        $this->assertPageLinks(['rewriteLinks' => false, 'querystring' => 'p+'], '/a?pp=1', '/a?pp=1', '/a?pp=1&amp;p+=2');
+    }
+
+    /**
      * @dataProvider escapedUrlProvider
      */
     public function testPagineEscapesUrl(bool $rewriteLinks, string $url, string $page1, string $page2): void
@@ -236,7 +269,7 @@ class PaginationTest extends TestCase
         // first, previous, numbered, next and last links
         $expected = [$page1, $page2, $page1, $page2];
         foreach ([4, 5, 4, $lastPage] as $page) {
-            $expected[] = str_replace(['/p2', '-p2', 'p=2'], ['/p' . $page, '-p' . $page, 'p=' . $page], $page2);
+            $expected[] = str_replace(['/p2', '-p2', '+p2', 'p=2', 'p+=2'], ['/p' . $page, '-p' . $page, '+p' . $page, 'p=' . $page, 'p+=' . $page], $page2);
         }
         preg_match_all('`href="(?!#")([^"]+)"`', $html, $all);
         $this->assertEqualsCanonicalizing($expected, $all[1]);

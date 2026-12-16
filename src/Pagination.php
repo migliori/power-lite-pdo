@@ -414,21 +414,33 @@ class Pagination
     /**
      * Removes any previous querystring parameters from the URL.
      *
+     * With rewritten links, the page number and the extension are only removed from the end of the path.
+     *
      * @param string $url The URL to remove the querystring from
      * @return string The updated URL
      */
     private function removePreviousQuerystring(string $url): string
     {
-        if ($this->paginationOptions->rewriteLinks) {
-            $find = array('`' . $this->paginationOptions->rewriteTransition . $this->paginationOptions->querystring . '[0-9]+`', '`' . $this->paginationOptions->rewriteExtension . '`');
-            $replace = array('', '');
-        } else {
-            $find = array('`\?' . $this->paginationOptions->querystring . '=([0-9]+)&(amp;)?`', '`\?' . $this->paginationOptions->querystring . '=([0-9]+)`', '`&(amp;)?' . $this->paginationOptions->querystring . '=([0-9]+)`');
+        $querystring = preg_quote($this->paginationOptions->querystring, '`');
+
+        if (!$this->paginationOptions->rewriteLinks) {
+            $find = array('`\?' . $querystring . '=([0-9]+)&(amp;)?`', '`\?' . $querystring . '=([0-9]+)`', '`&(amp;)?' . $querystring . '=([0-9]+)`');
             $replace = array('?', '', '');
+
+            return (string) preg_replace($find, $replace, $url);
         }
 
-        $url = preg_replace($find, $replace, $url);
+        $page = preg_quote($this->paginationOptions->rewriteTransition, '`') . $querystring . '[0-9]+';
+        $ext  = preg_quote($this->paginationOptions->rewriteExtension, '`');
 
-        return (string) $url;
+        $path  = substr($url, 0, strcspn($url, '?'));
+        $query = substr($url, strlen($path));
+
+        $path = preg_replace('`(?:' . $page . ')?(?:' . $ext . ')?\z`', '', $path);
+
+        // URLs broken by former versions have the page number after the querystring
+        $query = preg_replace('`' . $page . '(?:' . $ext . ')?\z`', '', $query);
+
+        return $path . $query;
     }
 }
