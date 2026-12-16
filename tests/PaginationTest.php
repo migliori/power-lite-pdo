@@ -104,6 +104,30 @@ class PaginationTest extends TestCase
     }
 
     /**
+     * @dataProvider rewriteLinksProvider
+     */
+    public function testPagineClosesEveryListItemOnPage2(bool $rewriteLinks): void
+    {
+        $this->pagination->setOptions(['rewriteLinks' => $rewriteLinks]);
+        $this->pagination->setRecordsPerPage(5);
+        $this->pagination->setCurrentPage(2);
+        $this->pagination->select('customers', ['first_name', 'last_name']);
+
+        $html = $this->pagination->pagine('/products');
+
+        $this->assertStringNotContainsString('</td>', $html);
+        $this->assertSame(substr_count($html, '<li '), substr_count($html, '</li>'));
+    }
+
+    public static function rewriteLinksProvider(): array
+    {
+        return [
+            'rewritten links' => [true],
+            'querystring links' => [false],
+        ];
+    }
+
+    /**
      * @dataProvider urlWithLookalikePartsProvider
      */
     public function testPagineRewriteLinksOnlyRemovesTheEndOfThePath(

@@ -238,7 +238,7 @@ class Pagination
                         if ($this->paginationOptions->rewriteLinks) {
                             $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $this->paginationOptions->previousMarkup . '</a></li>' . $this->view->get());
                         } else {
-                            $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . '">' . $this->paginationOptions->previousMarkup . '</a></td>' . $this->view->get());
+                            $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . '">' . $this->paginationOptions->previousMarkup . '</a></li>' . $this->view->get());
                         }
                     } elseif ($this->paginationOptions->rewriteLinks) {
                         //PREVIOUS
