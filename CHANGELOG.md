@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 - Fix `Pagination::pagine()` with `rewriteLinks` enabled and a URL containing a querystring: the page number was appended after the querystring (`/admin/actor?zz=1/p2`), so it became part of the last parameter value and crawlers following these links generated endless URLs. The querystring now stays at the end of the rewritten links (`/admin/actor/p2?zz=1`), after the `rewriteExtension` if any
+- Security: fix an XSS vulnerability in `Pagination::pagine()`: the URL was inserted into the `href` attributes without escaping, so a URL containing a quote (e.g. from `$_SERVER['REQUEST_URI']`) could inject HTML. The URL is now HTML-escaped, querystring included; already escaped URLs are not double-encoded. With `rewriteLinks` enabled, `&` is now output as `&amp;` in the links
 
 ## v1.4.0
 

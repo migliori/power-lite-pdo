@@ -169,6 +169,7 @@ class Pagination
      * Build pagination
      *
      * @param string  $url         The base URL for the pagination links.
+     *                             It is HTML-escaped; an already escaped URL is not escaped twice.
      *
      * @return string The HTML for the pagination links.
      */
@@ -181,6 +182,10 @@ class Pagination
         $t   = $this->paginationOptions->rewriteTransition;
         $ext = $this->paginationOptions->rewriteExtension;
         $url = $this->removePreviousQuerystring($url);
+
+        // Escape the URL for the href attributes, without double-encoding an already escaped URL
+        $url = htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+
         if (!$this->paginationOptions->rewriteLinks) {
             $t = strpos($url, "?") ? '&amp;' : '?';
         } elseif (($queryPos = strpos($url, '?')) !== false) {
