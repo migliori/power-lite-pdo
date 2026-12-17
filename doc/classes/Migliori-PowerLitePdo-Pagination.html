@@ -193,6 +193,13 @@
 <dd>Options</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsCounted">$recordsCounted</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+<dd>Whether select() has already counted the records, so that the number of pages is known.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsPerPage">$recordsPerPage</a>
     <span>
                         &nbsp;: int            </span>
@@ -253,7 +260,7 @@
     <span>
                                 &nbsp;: int    </span>
 </dt>
-<dd>Retrieves the current page number.</dd>
+<dd>Retrieves the current page number, from setCurrentPage() or from the querystring.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a href="classes/Migliori-PowerLitePdo-Pagination.html#method_getDb">getDb()</a>
@@ -366,7 +373,7 @@
     <span class="phpdocumentor-signature__visibility">private</span>
         <span class="phpdocumentor-signature__type">int</span>
     <span class="phpdocumentor-signature__name">$currentNumberOfRecords</span>
-    </code>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
 
     
     
@@ -503,7 +510,7 @@
     <span class="phpdocumentor-signature__visibility">private</span>
         <span class="phpdocumentor-signature__type">int</span>
     <span class="phpdocumentor-signature__name">$numberOfPages</span>
-    </code>
+     = <span class="phpdocumentor-signature__default-value">0</span></code>
 
     
         <section class="phpdocumentor-description"><p>The number of pages in the pagination.</p>
@@ -555,6 +562,40 @@
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="property_recordsCounted">
+        $recordsCounted
+        <a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsCounted" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">64</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Whether select() has already counted the records, so that the number of pages is known.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$recordsCounted</span>
+     = <span class="phpdocumentor-signature__default-value">false</span></code>
+
+    
+    
+    
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="property_recordsPerPage">
         $recordsPerPage
         <a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsPerPage" class="headerlink"><i class="fas fa-link"></i></a>
@@ -565,7 +606,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">69</span>
 
     </aside>
 
@@ -600,7 +641,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">69</span>
+    <span class="phpdocumentor-element-found-in__line">74</span>
 
     </aside>
 
@@ -675,7 +716,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">77</span>
+    <span class="phpdocumentor-element-found-in__line">82</span>
 
     </aside>
 
@@ -742,7 +783,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">152</span>
+    <span class="phpdocumentor-element-found-in__line">165</span>
 
     </aside>
 
@@ -794,7 +835,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">163</span>
+    <span class="phpdocumentor-element-found-in__line">176</span>
 
     </aside>
 
@@ -846,7 +887,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">293</span>
+    <span class="phpdocumentor-element-found-in__line">327</span>
 
     </aside>
 
@@ -886,11 +927,11 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">303</span>
+    <span class="phpdocumentor-element-found-in__line">338</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Retrieves the current page number.</p>
+        <p class="phpdocumentor-summary">Retrieves the current page number, from setCurrentPage() or from the querystring.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -898,7 +939,9 @@
 
     <div class="phpdocumentor-label-line">
         </div>
-    
+        <section class="phpdocumentor-description"><p>It is at least 1 and, once select() has counted the records, at most the number of pages.</p>
+</section>
+
     
     
 
@@ -926,7 +969,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">329</span>
+    <span class="phpdocumentor-element-found-in__line">366</span>
 
     </aside>
 
@@ -966,7 +1009,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">349</span>
+    <span class="phpdocumentor-element-found-in__line">386</span>
 
     </aside>
 
@@ -1006,7 +1049,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">359</span>
+    <span class="phpdocumentor-element-found-in__line">396</span>
 
     </aside>
 
@@ -1046,7 +1089,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">390</span>
+    <span class="phpdocumentor-element-found-in__line">428</span>
 
     </aside>
 
@@ -1086,7 +1129,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">175</span>
+    <span class="phpdocumentor-element-found-in__line">189</span>
 
     </aside>
 
@@ -1106,7 +1149,8 @@
                 : <span class="phpdocumentor-signature__argument__return-type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The base URL for the pagination links.</p>
+                    <section class="phpdocumentor-description"><p>The base URL for the pagination links.
+It is HTML-escaped; an already escaped URL is not escaped twice.</p>
 </section>
 
             </dd>
@@ -1138,7 +1182,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">99</span>
+    <span class="phpdocumentor-element-found-in__line">104</span>
 
     </aside>
 
@@ -1227,7 +1271,7 @@ true:     The query is displayed.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">339</span>
+    <span class="phpdocumentor-element-found-in__line">376</span>
 
     </aside>
 
@@ -1271,7 +1315,7 @@ true:     The query is displayed.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">369</span>
+    <span class="phpdocumentor-element-found-in__line">406</span>
 
     </aside>
 
@@ -1315,7 +1359,7 @@ true:     The query is displayed.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">379</span>
+    <span class="phpdocumentor-element-found-in__line">417</span>
 
     </aside>
 
@@ -1335,7 +1379,8 @@ true:     The query is displayed.
                 : <span class="phpdocumentor-signature__argument__return-type">int</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The number of records to display per page.</p>
+                    <section class="phpdocumentor-description"><p>The number of records to display per page.
+A value lower than 1 is raised to 1.</p>
 </section>
 
             </dd>
@@ -1363,7 +1408,7 @@ true:     The query is displayed.
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Pagination.php"><a href="files/src-pagination.html"><abbr title="src/Pagination.php">Pagination.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">401</span>
+    <span class="phpdocumentor-element-found-in__line">441</span>
 
     </aside>
 
@@ -1375,7 +1420,9 @@ true:     The query is displayed.
 
     <div class="phpdocumentor-label-line">
         </div>
-    
+        <section class="phpdocumentor-description"><p>With rewritten links, the page number and the extension are only removed from the end of the path.</p>
+</section>
+
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -1520,6 +1567,7 @@ true:     The query is displayed.
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_db">$db<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_numberOfPages">$numberOfPages<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_paginationOptions">$paginationOptions<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
+                                                    <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsCounted">$recordsCounted<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_recordsPerPage">$recordsPerPage<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_totalRecordsCount">$totalRecordsCount<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Pagination.html#property_view">$view<a href="classes/Migliori-PowerLitePdo-Pagination.html"></li>

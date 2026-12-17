@@ -153,6 +153,15 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_driver">$driver</a>
+    <span>
+                        &nbsp;: string            </span>
+</dt>
+<dd>The driver name (&#039;mysql&#039;, &#039;pgsql&#039;, &#039;firebird&#039;, &#039;oci&#039;), used to translate
+the case-insensitive ILIKE operator. Empty when the Where instance is
+used standalone (ILIKE then falls back to LIKE).</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_placeholders">$placeholders</a>
     <span>
                         &nbsp;: array&lt;string, mixed&gt;            </span>
@@ -198,7 +207,21 @@
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>Constructor.</dd>
+<dd>Builds the SQL WHERE clause from an array or a raw string.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_setDriver">setDriver()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Sets the driver name used to translate the ILIKE operator.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_getIlikeCondition">getIlikeCondition()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Builds the driver-specific condition for the ILIKE (case-insensitive LIKE) operator.</dd>
 
     </dl>
 
@@ -214,6 +237,42 @@
             <a href="classes/Migliori-PowerLitePdo-Query-Where.html#properties" class="headerlink"><i class="fas fa-link"></i></a>
 
         </h3>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="property_driver">
+        $driver
+        <a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_driver" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">30</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The driver name (&#039;mysql&#039;, &#039;pgsql&#039;, &#039;firebird&#039;, &#039;oci&#039;), used to translate
+the case-insensitive ILIKE operator. Empty when the Where instance is
+used standalone (ILIKE then falls back to LIKE).</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">string</span>
+    <span class="phpdocumentor-signature__name">$driver</span>
+     = <span class="phpdocumentor-signature__default-value">&#039;&#039;</span></code>
+
+    
+    
+    
+
+</article>
                     <article
         class="
             phpdocumentor-element
@@ -306,7 +365,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">133</span>
+    <span class="phpdocumentor-element-found-in__line">204</span>
 
     </aside>
 
@@ -346,7 +405,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">123</span>
+    <span class="phpdocumentor-element-found-in__line">194</span>
 
     </aside>
 
@@ -386,7 +445,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">112</span>
+    <span class="phpdocumentor-element-found-in__line">183</span>
 
     </aside>
 
@@ -421,11 +480,11 @@ allowing you to start building a new set of conditions.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">38</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Constructor.</p>
+        <p class="phpdocumentor-summary">Builds the SQL WHERE clause from an array or a raw string.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -433,9 +492,7 @@ allowing you to start building a new set of conditions.</p>
 
     <div class="phpdocumentor-label-line">
         </div>
-        <section class="phpdocumentor-description"><p>Builds a SQL WHERE clause from an array</p>
-</section>
-
+    
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -449,7 +506,8 @@ $where = 'id &gt; 1234';
 or:
 $where['id &gt;'] = 1234;
 $where[] = 'first_name IS NOT NULL';
-$where['some_value &lt;&gt;'] = 'text';</p>
+$where['some_value &lt;&gt;'] = 'text';
+$where['first_name ILIKE'] = '%pen%'; // case-insensitive LIKE, translated per driver</p>
 </section>
 
             </dd>
@@ -458,6 +516,122 @@ $where['some_value &lt;&gt;'] = 'text';</p>
     
 
     
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_setDriver">
+        setDriver()
+        <a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_setDriver" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">39</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Sets the driver name used to translate the ILIKE operator.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">setDriver</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$driver</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+        <section class="phpdocumentor-description"><p>Called by QueryBuilder, which always knows the connected driver.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$driver</span>
+                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The driver name ('mysql', 'pgsql', 'firebird', 'oci').</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getIlikeCondition">
+        getIlikeCondition()
+        <a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_getIlikeCondition" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Query/Where.php"><a href="files/src-query-where.html"><abbr title="src/Query/Where.php">Where.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">156</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Builds the driver-specific condition for the ILIKE (case-insensitive LIKE) operator.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">getIlikeCondition</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$field</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__return-type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$not</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$placeholder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$field</span>
+                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The field name or expression.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$not</span>
+                : <span class="phpdocumentor-signature__argument__return-type">bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>True to negate the condition (NOT ILIKE).</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$placeholder</span>
+                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The PDO placeholder name, without the leading colon.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The SQL condition.</p>
+</section>
+
+            </section>
+
 </article>
             </section>
 
@@ -572,6 +746,7 @@ $where['some_value &lt;&gt;'] = 'text';</p>
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
+                                                    <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_driver">$driver<a href="classes/Migliori-PowerLitePdo-Query-Where.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_placeholders">$placeholders<a href="classes/Migliori-PowerLitePdo-Query-Where.html"></li>
                                                     <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#property_sql">$sql<a href="classes/Migliori-PowerLitePdo-Query-Where.html"></li>
                                             </ul>
@@ -584,6 +759,8 @@ $where['some_value &lt;&gt;'] = 'text';</p>
                                             <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_getSql">getSql()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_reset">reset()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_set">set()</a></li>
+                                            <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_setDriver">setDriver()</a></li>
+                                            <li><a href="classes/Migliori-PowerLitePdo-Query-Where.html#method_getIlikeCondition">getIlikeCondition()</a></li>
                                     </ul>
             </li>
                     </ul>

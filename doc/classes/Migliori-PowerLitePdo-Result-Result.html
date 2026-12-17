@@ -119,7 +119,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">9</span>
+    <span class="phpdocumentor-element-found-in__line">10</span>
 
     </aside>
 
@@ -163,6 +163,13 @@
 
 </h4>
 <dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a href="classes/Migliori-PowerLitePdo-Result-Result.html#method___destruct">__destruct()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
+<dd>Destructor: closes the cursor if a statement is still holding an open result set.</dd>
+
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a href="classes/Migliori-PowerLitePdo-Result-Result.html#method_fetch">fetch()</a>
     <span>
@@ -222,7 +229,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">11</span>
+    <span class="phpdocumentor-element-found-in__line">12</span>
 
     </aside>
 
@@ -252,6 +259,44 @@
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method___destruct">
+        __destruct()
+        <a href="classes/Migliori-PowerLitePdo-Result-Result.html#method___destruct" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">44</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Destructor: closes the cursor if a statement is still holding an open result set.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">__destruct</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+        <section class="phpdocumentor-description"><p>Without this, a PDO_OCI statement whose cursor is still open (rows pending) is
+implicitly freed during PHP shutdown, which can trigger an access violation
+(php-cgi.exe crash, 0xc0000005 in KERNELBASE.dll on Windows) depending on the
+object destruction order in the host application. Closing the cursor explicitly
+here converts that implicit free into a clean, deterministic release.</p>
+</section>
+
+    
+    
+
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_fetch">
         fetch()
         <a href="classes/Migliori-PowerLitePdo-Result-Result.html#method_fetch" class="headerlink"><i class="fas fa-link"></i></a>
@@ -260,7 +305,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
     </aside>
 
@@ -312,7 +357,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">55</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
     </aside>
 
@@ -364,7 +409,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">29</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
     </aside>
 
@@ -399,7 +444,7 @@ After calling this method, the result object can be reused to execute another qu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Result/Result.php"><a href="files/src-result-result.html"><abbr title="src/Result/Result.php">Result.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">18</span>
+    <span class="phpdocumentor-element-found-in__line">19</span>
 
     </aside>
 
@@ -549,6 +594,7 @@ After calling this method, the result object can be reused to execute another qu
                         <li class="phpdocumentor-on-this-page-section__title">Methods</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                            <li><a href="classes/Migliori-PowerLitePdo-Result-Result.html#method___destruct">__destruct()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Result-Result.html#method_fetch">fetch()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Result-Result.html#method_fetchAll">fetchAll()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Result-Result.html#method_reset">reset()</a></li>

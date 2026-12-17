@@ -46,6 +46,11 @@ Search.appendIndex(
             "summary": "Constructor",
             "url": "classes/Migliori-PowerLitePdo-Db.html#method___construct"
         },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Db\u003A\u003Acreate\u0028\u0029",
+            "name": "create",
+            "summary": "Static\u0020factory\u003A\u0020builds\u0020a\u0020fully\u0020wired\u0020Db\u0020instance\u0020for\u0020arbitrary\u0020credentials.",
+            "url": "classes/Migliori-PowerLitePdo-Db.html#method_create"
+        },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Db\u003A\u003AgetPdo\u0028\u0029",
             "name": "getPdo",
             "summary": "Returns\u0020the\u0020PDO\u0020object.",
@@ -593,7 +598,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Pagination\u003A\u003AgetCurrentPage\u0028\u0029",
             "name": "getCurrentPage",
-            "summary": "Retrieves\u0020the\u0020current\u0020page\u0020number.",
+            "summary": "Retrieves\u0020the\u0020current\u0020page\u0020number,\u0020from\u0020setCurrentPage\u0028\u0029\u0020or\u0020from\u0020the\u0020querystring.",
             "url": "classes/Migliori-PowerLitePdo-Pagination.html#method_getCurrentPage"
         },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Pagination\u003A\u003AgetDb\u0028\u0029",
@@ -670,6 +675,11 @@ Search.appendIndex(
             "name": "numberOfPages",
             "summary": "Represents\u0020the\u0020number\u0020of\u0020pages\u0020in\u0020the\u0020pagination.",
             "url": "classes/Migliori-PowerLitePdo-Pagination.html#property_numberOfPages"
+        },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Pagination\u003A\u003A\u0024recordsCounted",
+            "name": "recordsCounted",
+            "summary": "Whether\u0020select\u0028\u0029\u0020has\u0020already\u0020counted\u0020the\u0020records,\u0020so\u0020that\u0020the\u0020number\u0020of\u0020pages\u0020is\u0020known.",
+            "url": "classes/Migliori-PowerLitePdo-Pagination.html#property_recordsCounted"
         },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Pagination\u003A\u003A\u0024recordsPerPage",
             "name": "recordsPerPage",
@@ -1206,10 +1216,20 @@ Search.appendIndex(
             "summary": "Represents\u0020a\u0020WHERE\u0020clause\u0020in\u0020a\u0020SQL\u0020query.",
             "url": "classes/Migliori-PowerLitePdo-Query-Where.html"
         },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Query\\Where\u003A\u003AsetDriver\u0028\u0029",
+            "name": "setDriver",
+            "summary": "Sets\u0020the\u0020driver\u0020name\u0020used\u0020to\u0020translate\u0020the\u0020ILIKE\u0020operator.",
+            "url": "classes/Migliori-PowerLitePdo-Query-Where.html#method_setDriver"
+        },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Query\\Where\u003A\u003Aset\u0028\u0029",
             "name": "set",
-            "summary": "Constructor.",
+            "summary": "Builds\u0020the\u0020SQL\u0020WHERE\u0020clause\u0020from\u0020an\u0020array\u0020or\u0020a\u0020raw\u0020string.",
             "url": "classes/Migliori-PowerLitePdo-Query-Where.html#method_set"
+        },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Query\\Where\u003A\u003AgetIlikeCondition\u0028\u0029",
+            "name": "getIlikeCondition",
+            "summary": "Builds\u0020the\u0020driver\u002Dspecific\u0020condition\u0020for\u0020the\u0020ILIKE\u0020\u0028case\u002Dinsensitive\u0020LIKE\u0029\u0020operator.",
+            "url": "classes/Migliori-PowerLitePdo-Query-Where.html#method_getIlikeCondition"
         },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Query\\Where\u003A\u003Areset\u0028\u0029",
             "name": "reset",
@@ -1236,6 +1256,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Migliori-PowerLitePdo-Query-Where.html#property_placeholders"
         },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Query\\Where\u003A\u003A\u0024driver",
+            "name": "driver",
+            "summary": "The\u0020driver\u0020name\u0020\u0028\u0027mysql\u0027,\u0020\u0027pgsql\u0027,\u0020\u0027firebird\u0027,\u0020\u0027oci\u0027\u0029,\u0020used\u0020to\u0020translate\nthe\u0020case\u002Dinsensitive\u0020ILIKE\u0020operator.\u0020Empty\u0020when\u0020the\u0020Where\u0020instance\u0020is\nused\u0020standalone\u0020\u0028ILIKE\u0020then\u0020falls\u0020back\u0020to\u0020LIKE\u0029.",
+            "url": "classes/Migliori-PowerLitePdo-Query-Where.html#property_driver"
+        },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Result\\Result",
             "name": "Result",
             "summary": "",
@@ -1250,6 +1275,11 @@ Search.appendIndex(
             "name": "reset",
             "summary": "Resets\u0020the\u0020result\u0020object\u0020to\u0020its\u0020initial\u0020state.",
             "url": "classes/Migliori-PowerLitePdo-Result-Result.html#method_reset"
+        },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Result\\Result\u003A\u003A__destruct\u0028\u0029",
+            "name": "__destruct",
+            "summary": "Destructor\u003A\u0020closes\u0020the\u0020cursor\u0020if\u0020a\u0020statement\u0020is\u0020still\u0020holding\u0020an\u0020open\u0020result\u0020set.",
+            "url": "classes/Migliori-PowerLitePdo-Result-Result.html#method___destruct"
         },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Result\\Result\u003A\u003Afetch\u0028\u0029",
             "name": "fetch",
