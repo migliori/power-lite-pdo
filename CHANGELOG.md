@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix `Pagination::pagine()` with `rewriteLinks` disabled: on page 2, the list item of the "previous" link was closed with `</td>` instead of `</li>`, producing invalid HTML
 - Fix `Pagination::pagine()` with `rewriteLinks` disabled and a URL starting with `?` (e.g. `?a=1`): the page number was appended with a second `?` (`?a=1?p=2`) instead of `&amp;` (`?a=1&amp;p=2`)
 - Fix `Pagination` with a number of records per page lower than 1: `setRecordsPerPage(0)` (or `0` given to the constructor) made `select()` throw a `DivisionByZeroError`, and a negative value produced an invalid `LIMIT` clause. Values lower than 1 are now raised to 1
+- Fix `Pagination::pagine()` with a URL containing a fragment (`/a#top`): the page number and the querystring were added after the `#`, so they were lost by browsers and servers. The fragment now stays at the end of every link (`/a/p2#top`, `/a?p=2#top`), with or without `rewriteLinks`, and is HTML-escaped
+- Fix `Pagination::getNumberOfPages()` and `getCurrentNumberOfRecords()` called before `select()`: they threw an `Error` (typed property accessed before initialization). They now return 0
 - Security: update the development dependency `phpunit/phpunit` from 10.5.12 to 10.5.67 in `composer.lock` (CVE-2026-24765). Production dependencies are unchanged, so projects requiring this library are not affected
 
 ## v1.4.0

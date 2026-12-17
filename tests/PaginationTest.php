@@ -109,6 +109,41 @@ class PaginationTest extends TestCase
     }
 
     /**
+     * @dataProvider fragmentUrlProvider
+     */
+    public function testPagineKeepsFragmentAtTheEnd(bool $rewriteLinks, string $url, string $page1, string $page2): void
+    {
+        $this->assertPageLinks(['rewriteLinks' => $rewriteLinks, 'rewriteTransition' => '/'], $url, $page1, $page2);
+    }
+
+    public static function fragmentUrlProvider(): array
+    {
+        return [
+            'rewritten' => [true, '/a#top', '/a#top', '/a/p2#top'],
+            'rewritten, page number' => [true, '/a/p3#top', '/a#top', '/a/p2#top'],
+            'rewritten, querystring' => [true, '/a/p3?z=1#top', '/a?z=1#top', '/a/p2?z=1#top'],
+            'rewritten, question mark in the fragment' => [true, '/a#top?x', '/a#top?x', '/a/p2#top?x'],
+            'rewritten, escaped' => [true, '/a#"x', '/a#&quot;x', '/a/p2#&quot;x'],
+            'not rewritten' => [false, '/a#top', '/a#top', '/a?p=2#top'],
+            'not rewritten, querystring' => [false, '/a?z=1&p=3#top', '/a?z=1#top', '/a?z=1&amp;p=2#top'],
+            'not rewritten, question mark in the fragment' => [false, '/a#top?x', '/a#top?x', '/a?p=2#top?x'],
+            'not rewritten, escaped' => [false, '/a#"x', '/a#&quot;x', '/a?p=2#&quot;x'],
+        ];
+    }
+
+    public function testGettersBeforeSelect(): void
+    {
+        $_GET['p'] = '7';
+
+        $this->assertSame(0, $this->pagination->getNumberOfPages());
+        $this->assertSame(0, $this->pagination->getCurrentNumberOfRecords());
+        $this->assertSame(0, $this->pagination->getTotalRecordsCount());
+        // the number of pages is unknown: the requested page is not bounded yet
+        $this->assertSame(7, $this->pagination->getCurrentPage());
+        $this->assertSame('', $this->pagination->pagine('/products'));
+    }
+
+    /**
      * @dataProvider rewriteLinksProvider
      */
     public function testPagineClosesEveryListItemOnPage2(bool $rewriteLinks): void

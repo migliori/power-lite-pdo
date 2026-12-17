@@ -40,7 +40,7 @@ class Pagination
     /**
      * Represents the current number of records in the pagination.
      */
-    private int $currentNumberOfRecords;
+    private int $currentNumberOfRecords = 0;
 
     /**
      * Represents the current page number.
@@ -56,7 +56,12 @@ class Pagination
      *
      * @var int $numberOfPages The number of pages in the pagination.
      */
-    private int $numberOfPages;
+    private int $numberOfPages = 0;
+
+    /**
+     * Whether select() has already counted the records, so that the number of pages is known.
+     */
+    private bool $recordsCounted = false;
 
     /**
      * @var int $recordsPerPage The number of records to display per page.
@@ -117,6 +122,7 @@ class Pagination
 
         // Get the total number of pages
         $this->numberOfPages = (int) ceil($this->totalRecordsCount / $this->recordsPerPage);
+        $this->recordsCounted = true;
 
         // Get the current page number
         $this->currentPage = $this->getCurrentPage();
@@ -185,6 +191,13 @@ class Pagination
         // reset the view
         $this->view->clear();
 
+        // The fragment (#top) must stay at the very end of the links
+        $fragment = '';
+        if (($fragmentPos = strpos($url, '#')) !== false) {
+            $fragment = substr($url, $fragmentPos);
+            $url = substr($url, 0, $fragmentPos);
+        }
+
         // To build the links, check if $url already contains a ?
         $t   = $this->paginationOptions->rewriteTransition;
         $ext = $this->paginationOptions->rewriteExtension;
@@ -192,14 +205,19 @@ class Pagination
 
         // Escape the URL for the href attributes, without double-encoding an already escaped URL
         $url = htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+        $fragment = htmlspecialchars($fragment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
 
         if (!$this->paginationOptions->rewriteLinks) {
             $t = strpos($url, '?') !== false ? '&amp;' : '?';
+            $ext = '';
         } elseif (($queryPos = strpos($url, '?')) !== false) {
             // Keep the querystring at the end of the rewritten links: /actor/p2?foo=bar
             $ext .= substr($url, $queryPos);
             $url = substr($url, 0, $queryPos);
         }
+
+        // What follows the page number in every link
+        $ext .= $fragment;
 
         // If there are records
         if ($this->totalRecordsCount !== 0) {
@@ -219,13 +237,13 @@ class Pagination
                         if ($this->paginationOptions->rewriteLinks) {
                             $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $i . '</a></li>');
                         } else {
-                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . '">' . $i . '</a></li>');
+                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $i . '</a></li>');
                         }
                     } elseif ($this->paginationOptions->rewriteLinks) {
                         // Otherwise, the link is with the query
                         $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . $i . $ext . '">' . $i . '</a></li>');
                     } else {
-                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . $i . '">' . $i . '</a></li>');
+                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . $i . $ext . '">' . $i . '</a></li>');
                     }
                 }
 
@@ -238,14 +256,14 @@ class Pagination
                         if ($this->paginationOptions->rewriteLinks) {
                             $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $this->paginationOptions->previousMarkup . '</a></li>' . $this->view->get());
                         } else {
-                            $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . '">' . $this->paginationOptions->previousMarkup . '</a></li>' . $this->view->get());
+                            $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $this->paginationOptions->previousMarkup . '</a></li>' . $this->view->get());
                         }
                     } elseif ($this->paginationOptions->rewriteLinks) {
                         //PREVIOUS
                         $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . ($this->currentPage - 1) . $ext . '">' . $this->paginationOptions->previousMarkup .
                             '</a></li>' . $this->view->get());
                     } else {
-                        $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->currentPage - 1)  . '">' . $this->paginationOptions->previousMarkup .
+                        $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->currentPage - 1) . $ext . '">' . $this->paginationOptions->previousMarkup .
                             '</a></li>' . $this->view->get());
                     }
 
@@ -254,7 +272,7 @@ class Pagination
                         $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $this->paginationOptions->firstMarkup .
                             '</a></li>' . $this->view->get());
                     } else {
-                        $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . '">' . $this->paginationOptions->firstMarkup .
+                        $this->view->set('<li class="page-item"><a class="page-link" href="' . $url . $ext . '">' . $this->paginationOptions->firstMarkup .
                             '</a></li>' . $this->view->get());
                     }
                 }
@@ -263,14 +281,14 @@ class Pagination
                     if ($this->paginationOptions->rewriteLinks) {
                         $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . ($this->currentPage + 1) . $ext . '">' . $this->paginationOptions->nextMarkup . '</a></li>'); // NEXT
                     } else {
-                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->currentPage + 1)  . '">' . $this->paginationOptions->nextMarkup . '</a></li>');
+                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->currentPage + 1) . $ext . '">' . $this->paginationOptions->nextMarkup . '</a></li>');
                     }
 
                     if ($this->currentPage < $this->numberOfPages) { // LAST
                         if ($this->paginationOptions->rewriteLinks) {
                             $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
                         } else {
-                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->numberOfPages)  . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
+                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
                         }
                     }
                 }
@@ -332,7 +350,7 @@ class Pagination
         }
 
         // The number of pages is unknown before select()
-        if (isset($this->numberOfPages)) {
+        if ($this->recordsCounted) {
             $curPage = min($curPage, $this->numberOfPages);
         }
 
