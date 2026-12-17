@@ -241,7 +241,8 @@ class QueryBuilderTest extends TestCase
     public function testExecuteWithUpdateStatement()
     {
         $table = 'customers';
-        $values = ['first_name' => 'Cathy', 'last_name' => 'Baldwin'];
+        // A new value on every run: an UPDATE that changes nothing affects 0 rows
+        $values = ['first_name' => 'Cathy', 'last_name' => 'Baldwin ' . uniqid()];
         $where = ['id' => 3];
 
         $affectedRows = $this->queryBuilder->update($table, $values, $where)->execute();
@@ -253,11 +254,19 @@ class QueryBuilderTest extends TestCase
     public function testExecuteWithDeleteStatement()
     {
         $table = 'orders';
-        $where = ['id' => 3];
+
+        // Delete an order created by the test: the sample one may already be gone
+        $this->queryBuilder->insert($table, [
+            'customers_id' => 3,
+            'reference' => 999999,
+            'order_date' => '2024-01-01',
+            'status' => 'Test'
+        ])->execute();
+        $where = ['id' => $this->queryBuilder->getLastInsertId()];
 
         $affectedRows = $this->queryBuilder->delete($table, $where)->execute();
 
-        $this->assertIsInt($affectedRows);
+        $this->assertSame(1, $affectedRows);
         $this->assertEquals('DELETE', $this->queryBuilder->getQueryType());
     }
 

@@ -29,6 +29,11 @@ class BootstrapTest extends TestCase
 
     public function testBootstrapFileReturnsContainerInstance()
     {
+        // bootstrap.php loads the autoloader of the project that installed the library (vendor/autoload.php)
+        if (!file_exists(__DIR__ . '/../../../autoload.php')) {
+            $this->markTestSkipped('bootstrap.php only works when the library is installed as a Composer dependency.');
+        }
+
         $container = require_once __DIR__ . '/../src/bootstrap.php';
 
         $this->assertInstanceOf(Container::class, $container);

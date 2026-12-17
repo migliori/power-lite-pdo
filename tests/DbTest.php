@@ -400,7 +400,11 @@ class DbTest extends TestCase
         $debug = null;
         $actualResult = $this->db->getTables($debug);
 
-        $this->assertEquals($tables, $actualResult);
+        // The local database may contain other tables than the sample ones
+        $this->assertIsArray($actualResult);
+        foreach ($tables as $table) {
+            $this->assertContains($table, $actualResult);
+        }
     }
 
     public function testTransactionBeginStartsTransactionSuccessfully()
@@ -493,8 +497,8 @@ class DbTest extends TestCase
         $records = $this->db->fetchAll();
         $actualResult = $this->db->getHTML($records);
 
-        $this->assertStringContainsString('&lt;table', $actualResult);
-        $this->assertStringEndsWith('&lt;/table&gt;', $actualResult);
+        $this->assertStringContainsString('<table', $actualResult);
+        $this->assertStringEndsWith('</table>', $actualResult);
     }
 
     public function testGetHTMLReturnsTableWithoutRowCount()
@@ -511,8 +515,8 @@ class DbTest extends TestCase
 
         $actualResult = $this->db->getHTML($records, false);
 
-        $this->assertStringStartsWith('&lt;table', $actualResult);
-        $this->assertStringEndsWith('&lt;/table&gt;', $actualResult);
+        $this->assertStringStartsWith('<table', $actualResult);
+        $this->assertStringEndsWith('</table>', $actualResult);
     }
 
     public function testGetHTMLReturnsTableWithCustomAttributes()
@@ -524,8 +528,8 @@ class DbTest extends TestCase
 
         $actualResult = $this->db->getHTML($records, true, 'class=my-table, style=color:#222', 'class=my-header, style=font-weight:bold', 'class=my-cell, style=font-weight:normal');
 
-        $this->assertStringContainsString('&lt;table', $actualResult);
-        $this->assertStringEndsWith('&lt;/table&gt;', $actualResult);
+        $this->assertStringContainsString('<table', $actualResult);
+        $this->assertStringEndsWith('</table>', $actualResult);
     }
 
     public function testGetHTMLReturnsEmptyTableForEmptyRecords()
