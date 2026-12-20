@@ -11,6 +11,10 @@
             <source dsn=".">
                 <path>src</path>
             </source>
+            <!-- local copy of the connection settings created by composer.json's pre-update-cmd: never document it -->
+            <ignore>
+                <path>src/connection.backup.php</path>
+            </ignore>
         </api>
     </version>
     <setting name="template.color" value="deep-purple" />
