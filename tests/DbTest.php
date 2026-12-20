@@ -586,6 +586,51 @@ class DbTest extends TestCase
         }
     }
 
+    /**
+     * Firebird (PDO::CASE_UPPER set by the driver) and Oracle return upper-case column names:
+     * the value must be found whatever the case of the field name given.
+     */
+    public function testGetMaximumValueReadsTheValueWhateverTheColumnCase()
+    {
+        $pdo = $this->db->getPdo();
+        $pdo->setAttribute(\PDO::ATTR_CASE, \PDO::CASE_UPPER);
+
+        try {
+            $expected = (int) $pdo->query('SELECT MAX(id) FROM customers')->fetchColumn();
+            $this->assertSame($expected, $this->db->getMaximumValue('customers', 'id'));
+        } finally {
+            $pdo->setAttribute(\PDO::ATTR_CASE, \PDO::CASE_NATURAL);
+        }
+    }
+
+    /**
+     * NULL values must be ignored (PostgreSQL and Oracle sort them first in descending order),
+     * and false must be returned when there is no value at all.
+     */
+    public function testGetMaximumValueIgnoresNullValuesAndReturnsFalseWithoutValue()
+    {
+        $pdo = $this->db->getPdo();
+        $pdo->exec('CREATE TEMPORARY TABLE plp_max_test (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, score INT NULL)');
+
+        try {
+            // empty table
+            $this->assertFalse($this->db->getMaximumValue('plp_max_test', 'score'));
+
+            // NULL values only
+            $pdo->exec('INSERT INTO plp_max_test (score) VALUES (NULL), (NULL)');
+            $this->assertFalse($this->db->getMaximumValue('plp_max_test', 'score'));
+
+            // NULL values mixed with numbers
+            $pdo->exec('INSERT INTO plp_max_test (score) VALUES (7), (NULL), (42), (-3)');
+            $this->assertSame(42, $this->db->getMaximumValue('plp_max_test', 'score'));
+
+            // qualified field name
+            $this->assertSame(42, $this->db->getMaximumValue('plp_max_test', 'plp_max_test.score'));
+        } finally {
+            $pdo->exec('DROP TEMPORARY TABLE IF EXISTS plp_max_test');
+        }
+    }
+
     public function testNumRowsReturnsNumberOfRowsAffected()
     {
         $this->db->query('SELECT * FROM customers');

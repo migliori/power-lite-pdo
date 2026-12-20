@@ -686,34 +686,37 @@ class QueryBuilder
      * pdo_mysql before PHP 8.1, oci, firebird). Other values (dates, decimals, text, integers
      * beyond PHP_INT_MAX) are returned as the driver gives them.
      *
-     * @return mixed the field value or false if no value is found.
+     * Uses SELECT MAX(), which ignores NULL values on every database (ORDER BY ... DESC puts them
+     * first on PostgreSQL and Oracle), and reads the value by position, whatever the case of the
+     * column names returned by the driver (upper case with Oracle and Firebird).
+     *
+     * @return mixed the field value or false if no value is found (empty table or NULL values only).
      */
     public function getMaximumValue(string $table, string $field)
     {
-        $this->select($field)
+        // executeQuery() throws a QueryBuilderException on error
+        $this->select('MAX(' . $field . ')')
             ->from($table)
-            ->orderBy($field . ' DESC')
-            ->limit(1)
             ->executeQuery();
 
-        $row = $this->fetch();
+        $row = $this->fetch(PDO::FETCH_NUM);
 
-        if ($row) {
-            $value = $row->$field;
-
-            // canonical integer string only: keeps "007", "1.50", "2024-05-01" and overflowing values as they are
-            // (filter_var() instead of an (int) cast, which warns on overflow since PHP 8.5)
-            if (is_string($value)) {
-                $int = filter_var($value, FILTER_VALIDATE_INT);
-                if ($int !== false && (string) $int === $value) {
-                    return $int;
-                }
-            }
-
-            return $value;
+        if (!is_array($row) || !isset($row[0])) {
+            return false;
         }
 
-        return false;
+        $value = $row[0];
+
+        // canonical integer string only: keeps "007", "1.50", "2024-05-01" and overflowing values as they are
+        // (filter_var() instead of an (int) cast, which warns on overflow since PHP 8.5)
+        if (is_string($value)) {
+            $int = filter_var($value, FILTER_VALIDATE_INT);
+            if ($int !== false && (string) $int === $value) {
+                return $int;
+            }
+        }
+
+        return $value;
     }
 
     /**

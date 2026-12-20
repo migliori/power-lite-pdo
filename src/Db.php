@@ -624,7 +624,7 @@ class Db
      *
      * @param string $table The name of the table.
      * @param string $field The name of the field.
-     * @return mixed The maximum value of the specified field or false if no value is found.
+     * @return mixed The maximum value of the specified field or false if no value is found (empty table or NULL values only).
      */
     public function getMaximumValue(string $table, string $field)
     {
