@@ -21,7 +21,7 @@ class Mysql extends DriverBase
     /**
      * Connects to the MySQL database using the provided parameters.
      *
-     * @param array<string, string> $dsnParams The parameters for the DSN connection string.
+     * @param array<string, string|int> $dsnParams The parameters for the DSN connection string.
      * @param string $username The username for the database connection.
      * @param string $password The password for the database connection.
      * @return Mysql The Mysql object representing the database driver.

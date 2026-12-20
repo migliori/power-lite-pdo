@@ -284,12 +284,11 @@ class Pagination
                         $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->currentPage + 1) . $ext . '">' . $this->paginationOptions->nextMarkup . '</a></li>');
                     }
 
-                    if ($this->currentPage < $this->numberOfPages) { // LAST
-                        if ($this->paginationOptions->rewriteLinks) {
-                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
-                        } else {
-                            $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
-                        }
+                    // LAST
+                    if ($this->paginationOptions->rewriteLinks) {
+                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
+                    } else {
+                        $this->view->add('<li class="page-item"><a class="page-link" href="' . $url . $t . $this->paginationOptions->querystring . '=' . ($this->numberOfPages) . $ext . '">' . $this->paginationOptions->lastMarkup . '</a></li>');
                     }
                 }
 
@@ -344,8 +343,9 @@ class Pagination
         if ($curPage === null) {
             $curPage = 1;
 
-            if (isset($_GET[$this->paginationOptions->querystring])) {
-                $curPage = (int) $_GET[$this->paginationOptions->querystring];
+            $requestedPage = $_GET[$this->paginationOptions->querystring] ?? null;
+            if (is_scalar($requestedPage)) {
+                $curPage = (int) $requestedPage;
             }
         }
 

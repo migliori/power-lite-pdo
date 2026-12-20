@@ -44,6 +44,8 @@ use Migliori\PowerLitePdo\View\View;
  * @link    https://github.com/gilles-migliori/php-pdo-db-class
  * @link    https://packagist.org/packages/gilles-migliori/php-pdo-db-class
  * @link    https://www.phpformbuilder.pro/documentation/db-help.php
+ *
+ * @phpstan-consistent-constructor
  */
 class Db
 {
@@ -72,7 +74,7 @@ class Db
      * Useful when the credentials differ from the ones defined in connection.php
      * (installers, connection testers, multi-database applications, etc.).
      *
-     * @param array<string, mixed> $dsn The DSN parameters (host, port, dbname, charset, ...).
+     * @param array<string, string|int> $dsn The DSN parameters (host, port, dbname, charset, ...).
      * @param string $username The database username.
      * @param string $password The database password.
      * @param string|null $driver Optional driver name ('mysql', 'pgsql', 'firebird', 'oci').
@@ -418,7 +420,7 @@ class Db
      * @param mixed $array The array returned from a PDO query using fetchAll.
      * @param string $value_field The name of the field that holds the value.
      * @param string|null $key_field The name of the field that holds the key, making the return value an associative array.
-     * @return array<mixed> Returns an array with only the specified data.
+     * @return array<int|string, mixed> Returns an array with only the specified data.
      */
     public function convertToSimpleArray($array, string $value_field, ?string $key_field = null): array
     {
@@ -428,10 +430,21 @@ class Db
         if (is_array($array)) {
             // Loop through the query results
             foreach ($array as $element) {
+                // Only records (associative arrays) can be read by field name
+                if (!is_array($element)) {
+                    continue;
+                }
+
                 // If we have a key
                 if (!is_null($key_field)) {
+                    // Array keys must be int|string: null gives '', other scalars are cast to string
+                    $key = $element[$key_field];
+                    if (!is_int($key) && !is_string($key)) {
+                        $key = is_scalar($key) ? (string) $key : '';
+                    }
+
                     // Add this key
-                    $return[$element[$key_field]] = $element[$value_field];
+                    $return[$key] = $element[$value_field];
                 } else { // No key field
                     // Append to the array
                     $return[] = $element[$value_field];
@@ -576,7 +589,7 @@ class Db
     /**
      * This function returns records from a SQL query as an HTML table.
      *
-     * @param array<mixed> $records The records set - can be an array or array of objects according to the fetch parameters.
+     * @param array<int|string, array<int|string, mixed>|object> $records The records set - can be an array or array of objects according to the fetch parameters.
      * @param bool $showCount (Optional) true if you want to show the row count, false if you do not want to show the count.
      * @param string|null $tableAttr (Optional) Comma separated attributes for the table. e.g: 'class=my-class, style=color:#222'.
      * @param string|null $th_Attr (Optional) Comma separated attributes for the header row. e.g: 'class=my-class, style=font-weight:bold'.

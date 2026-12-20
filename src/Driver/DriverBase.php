@@ -16,7 +16,7 @@ abstract class DriverBase
     protected string $driver;
 
     /**
-     * @var array<string, string> $dsnParams The array to store the connection details.
+     * @var array<string, string|int> $dsnParams The array to store the connection details.
      */
     protected array $dsnParams = [];
 
@@ -27,7 +27,7 @@ abstract class DriverBase
     /**
      * Establishes a connection to the database using the provided DSN, username, and password.
      *
-     * @param array<string, string> $dsn The data source name.
+     * @param array<string, string|int> $dsn The data source name.
      * @param string $username The username for the database connection.
      * @param string $password The password for the database connection.
      * @return Mysql|Firebird|Oci|Pgsql The object representing the database driver.

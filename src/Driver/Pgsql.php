@@ -21,7 +21,7 @@ class Pgsql extends DriverBase
     /**
      * Connects to the PostgreSQL database using the provided parameters.
      *
-     * @param array<string, string> $dsnParams The parameters for the DSN connection string.
+     * @param array<string, string|int> $dsnParams The parameters for the DSN connection string.
      * @param string $username The username for the database connection.
      * @param string $password The password for the database connection.
      * @return Pgsql The Pgsql object representing the database driver.
@@ -53,7 +53,7 @@ class Pgsql extends DriverBase
         // the client encoding is set after connection with SET NAMES instead
         $charset = '';
         if (!empty($dsnParams['charset'])) {
-            $charset = $dsnParams['charset'];
+            $charset = (string) $dsnParams['charset'];
         }
 
         try {

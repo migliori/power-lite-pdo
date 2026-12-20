@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Migliori\PowerLitePdo\Query;
 
 use PDO;
+use Stringable;
 
 class Utilities
 {
@@ -97,7 +98,9 @@ class Utilities
             if (is_string($value)) {
                 $values[] = "'" . $value . "'";
             } elseif (is_array($value)) {
-                $values[] = "'" . implode("','", $value) . "'";
+                $values[] = "'" . implode("','", array_map(static function ($item): string {
+                    return is_scalar($item) || $item instanceof Stringable ? (string) $item : '';
+                }, $value)) . "'";
             } elseif (is_null($value)) {
                 $values[] = 'NULL';
             } else {

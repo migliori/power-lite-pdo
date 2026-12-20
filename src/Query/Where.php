@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Migliori\PowerLitePdo\Query;
 
 use DateTime;
+use InvalidArgumentException;
+use Stringable;
 /**
  * Represents a WHERE clause in a SQL query.
  *
@@ -131,7 +133,13 @@ class Where
                     // Add the placeholder replacement values
                     $this->placeholders[$extracted_key] = $value;
                 } else { // No key was specified...
-                    $output[] = $value;
+                    // The value is a raw SQL condition: anything that cannot be converted to a string is rejected
+                    // (silently dropping a condition would widen the query)
+                    if (!is_scalar($value) && !$value instanceof Stringable) {
+                        throw new InvalidArgumentException('A WHERE condition without a key must be a string.');
+                    }
+
+                    $output[] = (string) $value;
                 }
             }
 

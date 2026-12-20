@@ -10,6 +10,7 @@ use Exception;
 use PDOStatement;
 use PDO;
 use InvalidArgumentException;
+use Stringable;
 use Migliori\PowerLitePdo\Driver\DriverBase;
 use Migliori\PowerLitePdo\Exception\QueryBuilderException;
 use Migliori\PowerLitePdo\Query\Parameters;
@@ -458,7 +459,7 @@ class QueryBuilder
             return $affectedRows;
         } catch (PDOException $e) { // If there was an error...
             // Rollback the transaction
-            if (!$inTransaction && !$isSqlAutoCommit && $pdo instanceof PDO) {
+            if (!$inTransaction && !$isSqlAutoCommit) {
                 $pdo->rollback();
             }
 
@@ -469,19 +470,19 @@ class QueryBuilder
             $errorMessage = 'Database Error (' . __METHOD__ . '):<br>' . $e->getMessage() . '<br>' . $interpolatedSql;
 
             // Output debug information
-            $this->dumpDebug($query, null, $errorMessage);
+            $this->dumpDebug($query instanceof PDOStatement ? $query : null, null, $errorMessage);
 
             throw new QueryBuilderException($errorMessage);
         } catch (Exception $e) { // If there was an error...
             // Rollback the transaction
-            if (!$inTransaction && !$isSqlAutoCommit && $pdo instanceof PDO) {
+            if (!$inTransaction && !$isSqlAutoCommit) {
                 $pdo->rollback();
             }
 
             // Get the error
             $errorMessage = 'General Error (' . __METHOD__ . '): ' . $e->getMessage();
 
-            $query = (isset($query) && $query instanceof PDOStatement) ? $query : null;
+            $query = $query instanceof PDOStatement ? $query : null;
 
             // Output debug information
             $this->dumpDebug($query, null, $errorMessage);
@@ -590,7 +591,7 @@ class QueryBuilder
     /**
      * This function returns records from a SQL query as an HTML table.
      *
-     * @param  array<mixed> $records   The records set - can be an array or array of objects according to the fetch parameters.
+     * @param  array<int|string, array<int|string, mixed>|object> $records   The records set - can be an array or array of objects according to the fetch parameters.
      * @param  bool         $showCount (Optional) true if you want to show the row count, false if you do not want to show the count.
      * @param  string|null  $tableAttr (Optional) Comma separated attributes for the table. e.g: 'class=my-class, style=color:#222'.
      * @param  string|null  $thAttr    (Optional) Comma separated attributes for the header row. e.g: 'class=my-class, style=font-weight:bold'.
@@ -617,7 +618,7 @@ class QueryBuilder
         $view = new View();
 
         // If there was no error && records were returned...
-        if (is_array($records) && $records !== []) {
+        if ($records !== []) {
             // Begin the table
             if ($showCount) {
                 $view->add("<p>Total Count: " . count($records) . "</p>\n");
@@ -627,8 +628,10 @@ class QueryBuilder
 
             // Create the header row
             $view->add("\t<tr>\n");
-            foreach ($records[0] as $key => $value) {
-                $view->add(sprintf('		<th %s>', $th) . htmlspecialchars($key) . "</th>\n");
+            $firstRecord = $records[0];
+            $columns = is_array($firstRecord) ? $firstRecord : get_object_vars($firstRecord);
+            foreach (array_keys($columns) as $key) {
+                $view->add(sprintf('		<th %s>', $th) . htmlspecialchars((string) $key) . "</th>\n");
             }
 
             $view->add("\t</tr>\n");
@@ -636,12 +639,13 @@ class QueryBuilder
             // Create the rows with data
             foreach ($records as $record) {
                 $view->add("\t<tr>\n");
-                foreach ($record as $value) {
-                    if (is_null($value)) {
-                        $value = '';
-                    }
+                // Objects (FETCH_OBJ): only the public properties are displayed
+                $cells = is_array($record) ? $record : get_object_vars($record);
+                foreach ($cells as $value) {
+                    // null and non-displayable values (arrays, resources, objects that cannot be converted) are rendered empty
+                    $text = is_scalar($value) || $value instanceof Stringable ? (string) $value : '';
 
-                    $view->add(sprintf('		<td %s>', $td) . htmlspecialchars((string) $value) . "</td>\n");
+                    $view->add(sprintf('		<td %s>', $td) . htmlspecialchars($text) . "</td>\n");
                 }
 
                 $view->add("\t</tr>\n");
@@ -924,7 +928,7 @@ class QueryBuilder
             $errorMessage = 'Database Error (' . __METHOD__ . '):<br>' . $pdoException->getMessage() . '<br>' . $interpolatedSql;
 
             // Output debug information
-            $this->dumpDebug($numRowsQuery, null, $errorMessage);
+            $this->dumpDebug($numRowsQuery instanceof PDOStatement ? $numRowsQuery : null, null, $errorMessage);
 
             throw new QueryBuilderException($errorMessage);
         }

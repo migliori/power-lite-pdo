@@ -21,7 +21,7 @@ class Firebird extends DriverBase
     /**
      * Connects to the firebird database using the provided parameters.
      *
-     * @param array<string, string> $dsnParams The parameters for the DSN connection string.
+     * @param array<string, string|int> $dsnParams The parameters for the DSN connection string.
      * @param string $username The username for the database connection.
      * @param string $password The password for the database connection.
      * @return Firebird The Firebird object representing the database driver.
@@ -59,7 +59,7 @@ class Firebird extends DriverBase
                 'latin1' => 'ISO8859_1',
                 'latin2' => 'ISO8859_2'
             ];
-            $charset = $firebirdCharsets[strtolower($dsnParams['charset'])] ?? $dsnParams['charset'];
+            $charset = $firebirdCharsets[strtolower((string) $dsnParams['charset'])] ?? $dsnParams['charset'];
             $dsn .= 'charset=' . $charset . ';';
         }
 

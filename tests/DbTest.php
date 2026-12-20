@@ -591,4 +591,77 @@ class DbTest extends TestCase
 
         $this->assertEquals($mode, $result);
     }
+
+    public function testConvertToSimpleArraySkipsRowsThatAreNotArrays()
+    {
+        $array = [
+            ['id' => 1, 'name' => 'John'],
+            'not a record',
+            null,
+            (object) ['id' => 2, 'name' => 'Jane'],
+            ['id' => 3, 'name' => 'Bob'],
+        ];
+
+        $this->assertSame(['John', 'Bob'], $this->db->convertToSimpleArray($array, 'name'));
+        $this->assertSame([1 => 'John', 3 => 'Bob'], $this->db->convertToSimpleArray($array, 'name', 'id'));
+    }
+
+    public function testConvertToSimpleArrayWithNonArrayInputReturnsEmptyArray()
+    {
+        $this->assertSame([], $this->db->convertToSimpleArray(false, 'name'));
+        $this->assertSame([], $this->db->convertToSimpleArray(null, 'name', 'id'));
+    }
+
+    public function testConvertToSimpleArrayNormalizesKeysToIntOrString()
+    {
+        $array = [
+            ['k' => null, 'v' => 'from null'],
+            ['k' => 'abc', 'v' => 'from string'],
+            ['k' => true, 'v' => 'from true'],
+            ['k' => 2.5, 'v' => 'from float'],
+        ];
+
+        $this->assertSame(
+            ['' => 'from null', 'abc' => 'from string', 1 => 'from true', '2.5' => 'from float'],
+            $this->db->convertToSimpleArray($array, 'v', 'k')
+        );
+    }
+
+    public function testGetHtmlWithIntegerColumnKeys()
+    {
+        // PDO::FETCH_NUM and PDO::FETCH_BOTH return integer keys: used to throw a TypeError
+        $html = $this->db->getHTML([[1, 'John'], [2, 'Jane']], false);
+
+        $this->assertStringContainsString('>0</th>', $html);
+        $this->assertStringContainsString('>1</th>', $html);
+        $this->assertStringContainsString('>John</td>', $html);
+        $this->assertStringContainsString('>Jane</td>', $html);
+    }
+
+    public function testGetHtmlWithObjectsDisplaysOnlyPublicProperties()
+    {
+        $record = new class () {
+            public string $name = 'John';
+
+            protected string $hidden = 'secret';
+
+            private string $alsoHidden = 'secret too';
+        };
+
+        $html = $this->db->getHTML([$record], false);
+
+        $this->assertStringContainsString('>name</th>', $html);
+        $this->assertStringContainsString('>John</td>', $html);
+        $this->assertStringNotContainsString('hidden', $html);
+        $this->assertStringNotContainsString('secret', $html);
+    }
+
+    public function testGetHtmlRendersNonScalarCellsEmptyAndEscapesValues()
+    {
+        $html = $this->db->getHTML([['a' => null, 'b' => ['x'], 'c' => new stdClass(), 'd' => 1.5, 'e' => '<b>']], false);
+
+        $this->assertSame(3, substr_count($html, '></td>'));
+        $this->assertStringContainsString('>1.5</td>', $html);
+        $this->assertStringContainsString('>&lt;b&gt;</td>', $html);
+    }
 }

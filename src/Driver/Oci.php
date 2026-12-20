@@ -21,7 +21,7 @@ class Oci extends DriverBase
     /**
      * Connects to the Oracle database using the provided parameters.
      *
-     * @param array<string, string> $dsnParams The parameters for the DSN connection string.
+     * @param array<string, string|int> $dsnParams The parameters for the DSN connection string.
      * @param string $username The username for the database connection.
      * @param string $password The password for the database connection.
      * @return Oci The Oci object representing the database driver.
