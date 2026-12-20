@@ -1223,7 +1223,7 @@ If set to 'silent', the class will register all error messages, which can be ret
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">945</span>
+    <span class="phpdocumentor-element-found-in__line">964</span>
 
     </aside>
 
@@ -1649,7 +1649,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">961</span>
+    <span class="phpdocumentor-element-found-in__line">980</span>
 
     </aside>
 
@@ -1689,7 +1689,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">986</span>
+    <span class="phpdocumentor-element-found-in__line">1005</span>
 
     </aside>
 
@@ -1729,7 +1729,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">710</span>
+    <span class="phpdocumentor-element-found-in__line">728</span>
 
     </aside>
 
@@ -1771,7 +1771,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">721</span>
+    <span class="phpdocumentor-element-found-in__line">739</span>
 
     </aside>
 
@@ -1941,7 +1941,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">687</span>
+    <span class="phpdocumentor-element-found-in__line">695</span>
 
     </aside>
 
@@ -1953,7 +1953,14 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
 
     <div class="phpdocumentor-label-line">
         </div>
-    
+        <section class="phpdocumentor-description"><p>An integer value is returned as an int whatever the driver (some return numbers as strings:
+pdo_mysql before PHP 8.1, oci, firebird). Other values (dates, decimals, text, integers
+beyond PHP_INT_MAX) are returned as the driver gives them.</p>
+<p>Uses SELECT MAX(), which ignores NULL values on every database (ORDER BY ... DESC puts them
+first on PostgreSQL and Oracle), and reads the value by position, whatever the case of the
+column names returned by the driver (upper case with Oracle and Firebird).</p>
+</section>
+
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -1978,7 +1985,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">mixed</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>the field value or false if no value is found.</p>
+                <section class="phpdocumentor-description"><p>the field value or false if no value is found (empty table or NULL values only).</p>
 </section>
 
             </section>
@@ -1998,7 +2005,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">732</span>
+    <span class="phpdocumentor-element-found-in__line">750</span>
 
     </aside>
 
@@ -2040,7 +2047,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">743</span>
+    <span class="phpdocumentor-element-found-in__line">761</span>
 
     </aside>
 
@@ -2082,7 +2089,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">754</span>
+    <span class="phpdocumentor-element-found-in__line">772</span>
 
     </aside>
 
@@ -2124,7 +2131,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">765</span>
+    <span class="phpdocumentor-element-found-in__line">783</span>
 
     </aside>
 
@@ -2166,7 +2173,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">776</span>
+    <span class="phpdocumentor-element-found-in__line">794</span>
 
     </aside>
 
@@ -2208,7 +2215,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">787</span>
+    <span class="phpdocumentor-element-found-in__line">805</span>
 
     </aside>
 
@@ -2250,7 +2257,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">798</span>
+    <span class="phpdocumentor-element-found-in__line">816</span>
 
     </aside>
 
@@ -2457,7 +2464,7 @@ Example: 'table1 INNER JOIN table2 ON table1.id = table2.id'.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">808</span>
+    <span class="phpdocumentor-element-found-in__line">826</span>
 
     </aside>
 
@@ -2751,7 +2758,7 @@ If it's an array, the columns will be joined with a comma.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">971</span>
+    <span class="phpdocumentor-element-found-in__line">990</span>
 
     </aside>
 
@@ -3090,7 +3097,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">997</span>
+    <span class="phpdocumentor-element-found-in__line">1016</span>
 
     </aside>
 
@@ -3142,7 +3149,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1023</span>
+    <span class="phpdocumentor-element-found-in__line">1042</span>
 
     </aside>
 
@@ -3190,7 +3197,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1043</span>
+    <span class="phpdocumentor-element-found-in__line">1062</span>
 
     </aside>
 
@@ -3252,7 +3259,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1196</span>
+    <span class="phpdocumentor-element-found-in__line">1215</span>
 
     </aside>
 
@@ -3287,7 +3294,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1166</span>
+    <span class="phpdocumentor-element-found-in__line">1185</span>
 
     </aside>
 
@@ -3327,7 +3334,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1071</span>
+    <span class="phpdocumentor-element-found-in__line">1090</span>
 
     </aside>
 
@@ -3367,7 +3374,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1179</span>
+    <span class="phpdocumentor-element-found-in__line">1198</span>
 
     </aside>
 
@@ -3407,7 +3414,7 @@ If it's an array, the conditions will be joined with AND.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Query/QueryBuilder.php"><a href="files/src-query-querybuilder.html"><abbr title="src/Query/QueryBuilder.php">QueryBuilder.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1144</span>
+    <span class="phpdocumentor-element-found-in__line">1163</span>
 
     </aside>
 
