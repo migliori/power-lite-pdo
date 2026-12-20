@@ -10,8 +10,8 @@
     ],
     "homepage": "https://www.powerlitepdo.com/",
     "require": {
-        "php": ">=7.4",
-        "php-di/php-di": "^6.4.0"
+        "php": ">=8.0",
+        "php-di/php-di": "^7.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.4",

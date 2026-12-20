@@ -5,6 +5,10 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Fix "Deprecated" notices with PHP 8.4 and 8.5, caused by implicitly nullable parameters in php-di 6.4: PowerLite PDO now requires `php-di/php-di` ^7.0. **Breaking change:** PHP 7.4 is no longer supported, the minimum version is now PHP 8.0
+
 ## v1.4.1
 
 - Fix `Pagination::pagine()` with `rewriteLinks` enabled and a URL containing a querystring: the page number was appended after the querystring (`/admin/actor?zz=1/p2`), so it became part of the last parameter value and crawlers following these links generated endless URLs. The querystring now stays at the end of the rewritten links (`/admin/actor/p2?zz=1`), after the `rewriteExtension` if any
