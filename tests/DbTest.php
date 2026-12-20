@@ -572,6 +572,35 @@ class DbTest extends TestCase
         $this->assertNotNull($actualResult);
     }
 
+    /**
+     * Drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird)
+     * must not leak a string through numRows(), documented as int|false.
+     * PDO::ATTR_STRINGIFY_FETCHES reproduces that behavior on any PHP version.
+     */
+    public function testNumRowsReturnsIntWhenTheDriverReturnsStrings()
+    {
+        $pdo = $this->db->getPdo();
+        $pdo->setAttribute(\PDO::ATTR_STRINGIFY_FETCHES, true);
+
+        try {
+            $expected = (int) $pdo->query('SELECT COUNT(*) FROM customers')->fetchColumn();
+
+            // SELECT COUNT(*) path
+            $this->db->select('customers', '*');
+            $this->assertSame($expected, $this->db->numRows());
+
+            // SELECT COUNT(DISTINCT ...) path
+            $this->db->select('customers', 'id', null, ['selectDistinct' => true]);
+            $this->assertSame($expected, $this->db->numRows());
+
+            // SELECT COUNT(*) FROM (SELECT DISTINCT ...) path
+            $this->db->select('customers', 'id, email', null, ['selectDistinct' => true]);
+            $this->assertSame($expected, $this->db->numRows());
+        } finally {
+            $pdo->setAttribute(\PDO::ATTR_STRINGIFY_FETCHES, false);
+        }
+    }
+
     public function testSetDebugSetsDebugMode()
     {
         $mode = 'on';

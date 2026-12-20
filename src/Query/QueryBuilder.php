@@ -904,8 +904,9 @@ class QueryBuilder
                 $time = $timeEnd - $timeStart;
 
                 // if $row is an object and has the row_count property
+                // (cast: some drivers return numbers as strings, e.g. pdo_mysql before PHP 8.1, oci, firebird)
                 if (is_object($row) && isset($row->row_count)) {
-                    $return = $row->row_count;
+                    $return = (int) $row->row_count;
                 }
             } else {
                 $rows = $numRowsQuery->fetchAll(PDO::FETCH_OBJ);
