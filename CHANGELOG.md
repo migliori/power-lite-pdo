@@ -5,7 +5,7 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## v2.0.0
 
 - Fix "Deprecated" notices with PHP 8.4 and 8.5, caused by implicitly nullable parameters in php-di 6.4: PowerLite PDO now requires `php-di/php-di` ^7.0. **Breaking change:** PHP 7.4 is no longer supported, the minimum version is now PHP 8.0
 - Upgrade the dev tools to PHPStan ^2.1 and Rector ^2.0 (PHPStan 1.x crashes on PHP 8.5), and fix the resulting static-analysis findings without changing the public behavior (redundant checks removed, non-scalar page querystring ignored, `Db` declared with a consistent constructor, DSN parameters typed `array<string, string|int>` in `Db::create()` and the drivers, `Db::convertToSimpleArray()` skips rows that are not arrays and casts non-`int|string` key values to string, `getHTML()` no longer throws a `TypeError` with integer column keys such as `PDO::FETCH_NUM`, `Where::set()` throws an `InvalidArgumentException` for a keyless condition that is not a string, and the debug interpolation of array placeholders ignores non-scalar items)

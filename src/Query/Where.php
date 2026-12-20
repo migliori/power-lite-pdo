@@ -7,6 +7,7 @@ namespace Migliori\PowerLitePdo\Query;
 use DateTime;
 use InvalidArgumentException;
 use Stringable;
+
 /**
  * Represents a WHERE clause in a SQL query.
  *
