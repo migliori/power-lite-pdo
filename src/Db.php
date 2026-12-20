@@ -619,6 +619,9 @@ class Db
     /**
      * Retrieves the maximum value of a specified field from a given table.
      *
+     * An integer value is returned as an int whatever the driver; other values
+     * (dates, decimals, text) are returned as the driver gives them.
+     *
      * @param string $table The name of the table.
      * @param string $field The name of the field.
      * @return mixed The maximum value of the specified field or false if no value is found.

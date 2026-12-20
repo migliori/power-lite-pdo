@@ -563,6 +563,29 @@ class DbTest extends TestCase
         $this->assertIsInt($actualResult);
     }
 
+    /**
+     * Drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird)
+     * must still give an int for an integer field, and leave other values untouched.
+     * PDO::ATTR_STRINGIFY_FETCHES reproduces that behavior on any PHP version.
+     */
+    public function testGetMaximumValueReturnsIntForIntegerFieldWhenTheDriverReturnsStrings()
+    {
+        $pdo = $this->db->getPdo();
+        $pdo->setAttribute(\PDO::ATTR_STRINGIFY_FETCHES, true);
+
+        try {
+            $expectedId = (int) $pdo->query('SELECT MAX(id) FROM customers')->fetchColumn();
+            $this->assertSame($expectedId, $this->db->getMaximumValue('customers', 'id'));
+
+            // non-integer values keep the driver's string: date, decimal (no precision loss), text
+            $this->assertSame($pdo->query('SELECT MAX(order_date) FROM orders')->fetchColumn(), $this->db->getMaximumValue('orders', 'order_date'));
+            $this->assertSame($pdo->query('SELECT MAX(amount) FROM payments')->fetchColumn(), $this->db->getMaximumValue('payments', 'amount'));
+            $this->assertSame($pdo->query('SELECT MAX(email) FROM customers')->fetchColumn(), $this->db->getMaximumValue('customers', 'email'));
+        } finally {
+            $pdo->setAttribute(\PDO::ATTR_STRINGIFY_FETCHES, false);
+        }
+    }
+
     public function testNumRowsReturnsNumberOfRowsAffected()
     {
         $this->db->query('SELECT * FROM customers');
