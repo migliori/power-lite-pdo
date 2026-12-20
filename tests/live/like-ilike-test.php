@@ -50,7 +50,10 @@ $field = $driver === 'oci' ? 'FIRST_NAME' : 'first_name';
 
 // composer autoloader + container built the same way as src/bootstrap.php
 // (which expects a vendored layout 3 levels up — bypassed here)
-require __DIR__ . '/../../vendor/autoload.php';
+// autoloader of the cloned repository, or of the project that installed the library with Composer
+require_once is_file(__DIR__ . '/../../vendor/autoload.php')
+    ? __DIR__ . '/../../vendor/autoload.php'
+    : __DIR__ . '/../../../../autoload.php';
 
 $containerBuilder = new DI\ContainerBuilder();
 $containerBuilder->addDefinitions(__DIR__ . '/../../src/config.php');
