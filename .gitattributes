@@ -1,2 +1,14 @@
-/.claude export-ignore
 * text=auto eol=lf
+
+# Files and folders left out of the Composer dist archive (Packagist installs)
+/.claude export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/composer.lock export-ignore
+/doc export-ignore
+/examples export-ignore
+/phpdoc.dist.xml export-ignore
+/sampledatabase-structure.sql export-ignore
+/sampledatabase.mwb export-ignore
+/sampledatabase.sql export-ignore
+/tests export-ignore

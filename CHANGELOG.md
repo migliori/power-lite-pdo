@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix `numRows()` returning the row count as a string (e.g. `"23"`) with drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird): it now always returns an `int`, or `false` on failure, as documented
 - Fix `getMaximumValue()` returning an integer field as a string (e.g. `"356"`) with drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird): an integer value is now always returned as an `int`; other values (dates, decimals, text, integers beyond `PHP_INT_MAX`) are still returned as the driver gives them
 - Fix `getMaximumValue()` on PostgreSQL, Oracle and Firebird: it now runs `SELECT MAX()` instead of `ORDER BY ... DESC LIMIT 1`, so NULL values (sorted first in descending order on PostgreSQL and Oracle) are ignored, and it reads the value by position, so upper-case column names (Oracle, Firebird) no longer return `null` with an "Undefined property" warning. It returns `false` for a column with NULL values only, and accepts qualified field names such as `table.field`
+- Leave the development files out of the Composer package (`doc/`, `examples/`, `tests/`, the sample database, `composer.lock` and the tooling configuration): a Composer install now contains only `src/`, `composer.json`, `README.md`, `LICENSE` and `CHANGELOG.md`
 
 ## v1.4.1
 
