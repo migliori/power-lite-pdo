@@ -5,6 +5,10 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.0.1
+
+- Leave the development files out of the Composer package (`doc/`, `examples/`, `tests/`, the sample database, `composer.lock` and the tooling configuration): a Composer install now contains only `src/`, `composer.json`, `README.md`, `LICENSE` and `CHANGELOG.md`
+
 ## v2.0.0
 
 - Fix "Deprecated" notices with PHP 8.4 and 8.5, caused by implicitly nullable parameters in php-di 6.4: PowerLite PDO now requires `php-di/php-di` ^7.0. **Breaking change:** PHP 7.4 is no longer supported, the minimum version is now PHP 8.0
@@ -12,7 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix `numRows()` returning the row count as a string (e.g. `"23"`) with drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird): it now always returns an `int`, or `false` on failure, as documented
 - Fix `getMaximumValue()` returning an integer field as a string (e.g. `"356"`) with drivers that return numbers as strings (pdo_mysql before PHP 8.1, oci, firebird): an integer value is now always returned as an `int`; other values (dates, decimals, text, integers beyond `PHP_INT_MAX`) are still returned as the driver gives them
 - Fix `getMaximumValue()` on PostgreSQL, Oracle and Firebird: it now runs `SELECT MAX()` instead of `ORDER BY ... DESC LIMIT 1`, so NULL values (sorted first in descending order on PostgreSQL and Oracle) are ignored, and it reads the value by position, so upper-case column names (Oracle, Firebird) no longer return `null` with an "Undefined property" warning. It returns `false` for a column with NULL values only, and accepts qualified field names such as `table.field`
-- Leave the development files out of the Composer package (`doc/`, `examples/`, `tests/`, the sample database, `composer.lock` and the tooling configuration): a Composer install now contains only `src/`, `composer.json`, `README.md`, `LICENSE` and `CHANGELOG.md`
 
 ## v1.4.1
 
