@@ -5,8 +5,9 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v2.0.2
+## v2.1.0
 
+- Require PHP 8.1 or higher. PHP 8.0 can only use `laravel/serializable-closure` 1.x (a dependency of PHP-DI), which has a high-severity security advisory (GHSA-m597-c24f-qfh7) and which recent Composer versions refuse to install. With PHP 8.0, Composer keeps v2.0.1
 - Fix `src/bootstrap.php` failing to load the Composer autoloader from a clone of the repository: it now uses the library's own `vendor/autoload.php` when there is one, and falls back to the project's autoloader when the library is installed with Composer
 - Remove the invalid `files\` PSR-4 entry from `composer.json`: it had no effect, and `src/bootstrap.php` must still be included explicitly to get the container
 - Fix the host and port being ignored by the Firebird driver: pdo_firebird has no `host` and `port` DSN keys, so they are now written in `dbname` (`host:path` or `host/port:path`). A `dbname` that already contains a host (`localhost:C:/x.fdb`, `inet://...`) is left unchanged. If you use Firebird with a `dbname` without a host, check that your host and port settings (`DB_HOST`, `DB_PORT`) are right, since they are now used
