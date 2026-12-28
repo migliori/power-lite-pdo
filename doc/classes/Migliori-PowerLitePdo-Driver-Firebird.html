@@ -261,6 +261,20 @@
 </dt>
 <dd>Returns the PDO object representing the database connection.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_buildDsn">buildDsn()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Builds the DSN connection string.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_hasHost">hasHost()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Checks if a Firebird database name already contains a host.</dd>
+
     </dl>
 
 
@@ -566,7 +580,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">91</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
     </aside>
 
@@ -606,7 +620,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">145</span>
+    <span class="phpdocumentor-element-found-in__line">173</span>
 
     </aside>
 
@@ -707,7 +721,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">166</span>
+    <span class="phpdocumentor-element-found-in__line">194</span>
 
     </aside>
 
@@ -747,7 +761,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">102</span>
+    <span class="phpdocumentor-element-found-in__line">130</span>
 
     </aside>
 
@@ -799,7 +813,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">176</span>
+    <span class="phpdocumentor-element-found-in__line">204</span>
 
     </aside>
 
@@ -839,7 +853,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">187</span>
+    <span class="phpdocumentor-element-found-in__line">215</span>
 
     </aside>
 
@@ -912,6 +926,113 @@
         <span class="phpdocumentor-signature__response_type"><abbr title="\PDO">PDO</abbr></span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The PDO object representing the database connection.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_buildDsn">
+        buildDsn()
+        <a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_buildDsn" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">70</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Builds the DSN connection string.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">buildDsn</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">array&lt;string, string|int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dsnParams</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+        <section class="phpdocumentor-description"><p>pdo_firebird has no &quot;host&quot; and &quot;port&quot; DSN keys: they are written in dbname,
+as host:path or host/port:path. The port is ignored when there is no host.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$dsnParams</span>
+                : <span class="phpdocumentor-signature__argument__return-type">array&lt;string, string|int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The parameters for the DSN connection string.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The DSN connection string.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_hasHost">
+        hasHost()
+        <a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_hasHost" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Driver/Firebird.php"><a href="files/src-driver-firebird.html"><abbr title="src/Driver/Firebird.php">Firebird.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">108</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Checks if a Firebird database name already contains a host.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">hasHost</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dbname</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-signature__argument__name">$dbname</span>
+                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The database name, path or alias.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Returns true for protocol://..., \host\path, [ipv6]:path, host:path and host/port:path.</p>
 </section>
 
             </section>
@@ -1051,6 +1172,8 @@
                                             <li><a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_getGetTablesSql">getGetTablesSql()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_getLimitSql">getLimitSql()</a></li>
                                             <li><a href="classes/Migliori-PowerLitePdo-Driver-DriverBase.html#method_getPdo">getPdo()</a></li>
+                                            <li><a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_buildDsn">buildDsn()</a></li>
+                                            <li><a href="classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_hasHost">hasHost()</a></li>
                                     </ul>
             </li>
                     </ul>

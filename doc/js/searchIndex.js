@@ -301,6 +301,16 @@ Search.appendIndex(
             "summary": "Connects\u0020to\u0020the\u0020firebird\u0020database\u0020using\u0020the\u0020provided\u0020parameters.",
             "url": "classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_connect"
         },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Driver\\Firebird\u003A\u003AbuildDsn\u0028\u0029",
+            "name": "buildDsn",
+            "summary": "Builds\u0020the\u0020DSN\u0020connection\u0020string.",
+            "url": "classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_buildDsn"
+        },                {
+            "fqsen": "\\Migliori\\PowerLitePdo\\Driver\\Firebird\u003A\u003AhasHost\u0028\u0029",
+            "name": "hasHost",
+            "summary": "Checks\u0020if\u0020a\u0020Firebird\u0020database\u0020name\u0020already\u0020contains\u0020a\u0020host.",
+            "url": "classes/Migliori-PowerLitePdo-Driver-Firebird.html#method_hasHost"
+        },                {
             "fqsen": "\\Migliori\\PowerLitePdo\\Driver\\Firebird\u003A\u003AdriverSupportsLastInsertId\u0028\u0029",
             "name": "driverSupportsLastInsertId",
             "summary": "Checks\u0020if\u0020the\u0020Firebird\u0020driver\u0020supports\u0020the\u0020last\u0020insert\u0020ID\u0020feature.",
