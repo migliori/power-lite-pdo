@@ -36,32 +36,7 @@ class Firebird extends DriverBase
             throw new Exception('The PDO Firebird driver is not available');
         }
 
-        $dsn = 'firebird:';
-        if (!empty($dsnParams['host'])) {
-            $dsn .= 'host=' . $dsnParams['host'] . ';';
-        }
-
-        if (!empty($dsnParams['port'])) {
-            $dsn .= 'port=' . $dsnParams['port'] . ';';
-        }
-
-        if (!empty($dsnParams['dbname'])) {
-            $dsn .= 'dbname=' . $dsnParams['dbname'] . ';';
-        }
-
-        // Firebird does not understand MySQL-flavored charset names:
-        // translate them to the Firebird equivalent before building the DSN
-        if (!empty($dsnParams['charset'])) {
-            $firebirdCharsets = [
-                'utf8' => 'UTF8',
-                'utf8mb3' => 'UTF8',
-                'utf8mb4' => 'UTF8',
-                'latin1' => 'ISO8859_1',
-                'latin2' => 'ISO8859_2'
-            ];
-            $charset = $firebirdCharsets[strtolower((string) $dsnParams['charset'])] ?? $dsnParams['charset'];
-            $dsn .= 'charset=' . $charset . ';';
-        }
+        $dsn = $this->buildDsn($dsnParams);
 
         try {
             $this->pdo = new PDO(
@@ -81,6 +56,59 @@ class Firebird extends DriverBase
         }
 
         return $this;
+    }
+
+    /**
+     * Builds the DSN connection string.
+     *
+     * pdo_firebird has no "host" and "port" DSN keys: they are written in dbname,
+     * as host:path or host/port:path. The port is ignored when there is no host.
+     *
+     * @param array<string, string|int> $dsnParams The parameters for the DSN connection string.
+     * @return string The DSN connection string.
+     */
+    protected function buildDsn(array $dsnParams): string
+    {
+        $dsn = 'firebird:';
+
+        if (!empty($dsnParams['dbname'])) {
+            $dbname = (string) $dsnParams['dbname'];
+
+            if (!empty($dsnParams['host']) && !$this->hasHost($dbname)) {
+                $port = empty($dsnParams['port']) ? '' : '/' . $dsnParams['port'];
+                $dbname = $dsnParams['host'] . $port . ':' . $dbname;
+            }
+
+            $dsn .= 'dbname=' . $dbname . ';';
+        }
+
+        // Firebird does not understand MySQL-flavored charset names:
+        // translate them to the Firebird equivalent before building the DSN
+        if (!empty($dsnParams['charset'])) {
+            $firebirdCharsets = [
+                'utf8' => 'UTF8',
+                'utf8mb3' => 'UTF8',
+                'utf8mb4' => 'UTF8',
+                'latin1' => 'ISO8859_1',
+                'latin2' => 'ISO8859_2'
+            ];
+            $charset = $firebirdCharsets[strtolower((string) $dsnParams['charset'])] ?? $dsnParams['charset'];
+            $dsn .= 'charset=' . $charset . ';';
+        }
+
+        return $dsn;
+    }
+
+    /**
+     * Checks if a Firebird database name already contains a host.
+     *
+     * @param string $dbname The database name, path or alias.
+     * @return bool Returns true for protocol://..., \\host\path, [ipv6]:path, host:path and host/port:path.
+     */
+    private function hasHost(string $dbname): bool
+    {
+        // A single letter before the colon is a Windows drive (C:/x.fdb), not a host
+        return preg_match('#^(?:[a-z][a-z0-9]*://|\\\\\\\\|\[[^\]]+\](?:/[^/\\\\:]+)?:|[^/\\\\:]{2,}(?:/[^/\\\\:]+)?:)#i', $dbname) === 1;
     }
 
     /**
