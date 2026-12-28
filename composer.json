@@ -21,10 +21,7 @@
     "license": "GPL-3.0-or-later",
     "autoload": {
         "psr-4": {
-            "Migliori\\PowerLitePdo\\": "src/",
-            "files\\": [
-                "src/bootstrap.php"
-            ]
+            "Migliori\\PowerLitePdo\\": "src/"
         }
     },
     "scripts": {

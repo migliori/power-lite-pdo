@@ -1,8 +1,10 @@
 <?php
+
 use DI\ContainerBuilder;
 
 // Load the Composer autoloader
-require_once __DIR__ . '/../../../autoload.php';
+$autoload = __DIR__ . '/../vendor/autoload.php';
+require_once is_file($autoload) ? $autoload : __DIR__ . '/../../../autoload.php';
 
 $containerBuilder = new ContainerBuilder();
 

@@ -5,6 +5,11 @@ All notable changes to the "power-lite-pdo" library will be documented in this f
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+- Fix `src/bootstrap.php` failing to load the Composer autoloader from a clone of the repository: it now uses the library's own `vendor/autoload.php` when there is one, and falls back to the project's autoloader when the library is installed with Composer
+- Remove the invalid `files\` PSR-4 entry from `composer.json`: it had no effect, and `src/bootstrap.php` must still be included explicitly to get the container
+
 ## v2.0.1
 
 - Leave the development files out of the Composer package (`doc/`, `examples/`, `tests/`, the sample database, `composer.lock` and the tooling configuration): a Composer install now contains only `src/`, `composer.json`, `README.md`, `LICENSE` and `CHANGELOG.md`
